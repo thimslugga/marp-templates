@@ -1,0 +1,21 @@
+services:
+  generate:
+    image: docker.io/marpteam/marp-cli
+    volumes:
+      - ./:/home/marp/app
+    environment:
+      - LANG=en_US.UTF-8
+      - MARP_USER=""
+    command: --input-dir ./slides
+
+  serve:
+    image: docker.io/marpteam/marp-cli
+    volumes:
+      - ./:/home/marp/app
+    environment:
+      - LANG=en_US.UTF-8
+      - MARP_USER=""
+    ports:
+      - 8080:8080
+      - 37717:37717
+    command: --watch --server ./slides

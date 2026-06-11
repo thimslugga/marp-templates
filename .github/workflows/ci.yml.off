@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+      - name: Build
+        run: |
+          mkdir -p build && chmod -R 0755 build
+          make slides
+      - name: Prepare Deploy
+        if: github.ref == 'refs/heads/master'
+        run: |
+          echo "# This branch is for deployment only" >> build/README.md
+          mv build/slide-deck.html build/index.html
+      - name: Deploy
+        if: github.ref == 'refs/heads/master'
+        uses: JamesIves/github-pages-deploy-action@v4.4.0
+        with:
+          branch: gh-pages
+          folder: build
+          single-commit: true
+          silent: true

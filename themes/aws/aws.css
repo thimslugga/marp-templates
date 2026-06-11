@@ -1,0 +1,66 @@
+@charset "UTF-8";
+/*!
+ * AWS theme
+ * @theme aws
+ * @author Adam Kaminski
+ *
+ * @auto-scaling true
+ * @size 16:9 1280px 720px
+ * @size 4:3 960px 720px
+ * @size A4 210mm 297mm
+ * @size fullHD 1920px 1080px
+ * @size banner 1600px 13000px
+ * @size mobile 800px 1650px
+ */
+
+@import 'default';
+
+/* Font: "Fira Sans Condensed" */
+@import url("https://fonts.cdnfonts.com/css/fira-sans-condensed?styles=19730");
+
+section {
+  background-color: #fff;
+  color: #000;
+  background-image: url('images/aws_logo.svg');
+  background-repeat: no-repeat;
+  background-position: right 40px top 40px;
+  background-size: 8%;
+}
+
+section.lead {
+  background-image: url('images/aws_bg.png');
+  background-position: right;
+  background-size: 45%;
+}
+
+section h1,
+section a,
+section footer,
+section::after {
+  color: #0065bd;
+}
+
+section.invert {
+  background-color: #003359;
+  color: #fff;
+  background-image: url('images/aws_bg2.svg');
+}
+
+section.lead.invert {
+  background-image: url('images/aws_bg3.png');
+}
+
+section.invert h1,
+section.invert footer,
+section.invert::after {
+  color: #fff;
+}
+
+section.invert a {
+  color: #e37222;
+}
+
+/* Add "Page" prefix and total page number */
+section::after {
+  content: attr(data-marpit-pagination) ' / ' attr(data-marpit-pagination-total);
+}

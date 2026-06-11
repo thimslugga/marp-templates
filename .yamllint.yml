@@ -1,0 +1,21 @@
+---
+extends: default
+locale: en_US.UTF-8
+yaml-files:
+  - "*.yaml"
+  - "*.yml"
+  - ".yamllint"
+ignore: |
+  .git
+  build
+  bin
+  out
+  .venv
+  venv
+  .env
+  env
+  node_modules
+rules:
+  indentation:
+    spaces: 2
+    indent-sequences: false

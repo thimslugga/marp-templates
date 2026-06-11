@@ -1,0 +1,5 @@
+* text=auto eol=lf
+
+README.md merge=union
+*.txt text eol=lf
+*.toml text eol=lf

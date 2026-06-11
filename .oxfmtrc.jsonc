@@ -1,0 +1,5 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100, // 100 is the Oxfmt default; Use 80 if migrating from Prettier.
+  "ignorePatterns": [], // Same as `.prettierignore`
+}
